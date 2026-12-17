@@ -1,0 +1,26 @@
+# Developer secrets and machine-local history
+.env
+.env.*
+!.env.example
+.handoff/
+
+# Dependencies and generated files
+node_modules/
+dist/
+build/
+out/
+coverage/
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+
+# Local recordings and playtest data
+/recordings/
+/playtest-data/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

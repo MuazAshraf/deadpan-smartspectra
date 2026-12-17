@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3n1ASHUKRvZ05lq7Rb9knBmOcLhVo3SepAyh/ROlhwA='; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Deadpan · Comedy Club</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <div id="stage" aria-hidden="true">
+    <div class="curtain"></div><div class="beam"></div><div class="floor"></div>
+    <div class="pool"></div><div class="shade"></div>
+    <canvas id="milo"></canvas>
+  </div>
+  <header>
+    <div class="brand">
+      <svg width="49" height="45" viewBox="0 0 60 50" aria-hidden="true">
+        <path d="M4 24 6 4q0-3 3-1l13 8q8-2 16 0L51 3q3-2 3 1l2 20q3 23-26 23T4 24" fill="#ffbf46"/>
+        <path d="M12 24h12m12 0h12M26 35h8" stroke="#1d1017" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span>DEADPAN<small>COMEDY CLUB</small></span>
+    </div>
+    <nav>
+      <button id="improv" class="subtle" aria-pressed="false">AI improv · Off</button>
+      <button id="guide" class="subtle"><span class="question">?</span> How to play</button>
+      <button id="sound" class="subtle" aria-label="Mute sound">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+          <path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="cross" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <button id="exit" class="subtle" hidden>Exit round</button>
+    </nav>
+  </header>
+  <main>
+    <section id="lobby">
+      <h1>DON’T<br>SMILE<span>.</span>
+        <svg viewBox="0 0 90 95" aria-hidden="true"><path d="M9 50 18 0 33 4 16 51M29 57 69 16 79 32 34 64M40 75 89 70 87 88 40 83" fill="currentColor"/></svg>
+      </h1>
+      <p>Milo has <strong>90 seconds</strong> to work out<br>what makes you laugh. Don’t let him.</p>
+      <div class="row">
+        <button id="play" class="gold"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 6q0-1 2-1h10q2 0 2 2v10q0 2-2 2H4q-2 0-2-2zm16 4 5-4v12l-5-4z" fill="currentColor"/></svg>Play live</button>
+        <button id="practice">Practice</button>
+      </div>
+      <small class="note">Practice uses your keyboard. Voices are AI-generated.</small>
+    </section>
+    <section id="setup" hidden>
+      <div class="label">Sound check</div><h2 id="instruction"></h2>
+      <progress id="progress" max="1" value="0"></progress>
+      <p id="hint" role="status"></p>
+      <button id="cancel">Back to club</button>
+    </section>
+    <section id="show" hidden>
+      <div class="label" id="mode"></div>
+      <div id="time"></div>
+      <div class="track"><div id="meter"></div></div>
+      <div id="feedback" role="status"></div>
+      <div id="speaker" class="label" hidden>Club manager · Live AI</div>
+      <blockquote id="caption" aria-live="polite"></blockquote>
+      <div id="notes" aria-label="What Milo has learned"></div>
+      <button id="pause">Pause</button>
+      <p id="controls"></p>
+    </section>
+    <section id="result" hidden>
+      <div id="summary" class="label"></div>
+      <h2 id="verdict"></h2>
+      <p id="detail"></p>      <div class="label">Your weakness</div><div><span id="weakness"></span> <small id="rival"></small></div>
+      <svg id="replay" tabindex="0" role="img" aria-label="Your smile signal across the round. Use the left and right arrow keys to step through each line." aria-describedby="moment"></svg>
+      <div id="moment" aria-live="polite"></div>
+      <div class="row"><button id="again" class="gold">Rematch</button><button id="home">Back to club</button><button id="copy" class="subtle">Copy readings</button></div>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="title">
+    <form method="dialog">
+      <h2 id="title"></h2>
+      <p id="message"></p>
+      <div class="row"><button id="accept" class="gold" value="yes"></button><button id="dismiss" value="no">Cancel</button></div>
+    </form>
+  </dialog>
+  <audio id="voice" preload="auto"></audio>
+  <audio id="aside" preload="auto"></audio>
+</body>
+</html>

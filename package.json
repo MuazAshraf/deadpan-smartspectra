@@ -1,0 +1,22 @@
+{
+  "name": "deadpan-smartspectra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deadpan — an adaptive 90-second comedy club",
+  "main": "main.cjs",
+  "type": "module",
+  "scripts": {
+    "start": "node -e \"delete process.env.ELECTRON_RUN_AS_NODE; require('node:child_process').execFileSync(require('electron'), ['.'], { stdio: 'inherit' })\"",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0",
+    "three": "0.187.0",
+    "@fontsource/anton": "5",
+    "@fontsource/dm-sans": "5"
+  },
+  "devDependencies": {
+    "electron": "43.8.7"
+  }
+}
